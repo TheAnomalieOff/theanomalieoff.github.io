@@ -1,1 +1,1902 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <title>Schematics — TheAnomalie</title>
+
+    <meta
+        name="description"
+        content="Discover Bloxd.io schematics created and curated by TheAnomalie."
+    >
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #06070b;
+            --surface: rgba(16, 18, 27, 0.78);
+            --surface-hover: rgba(24, 27, 39, 0.94);
+
+            --border: rgba(255, 255, 255, 0.08);
+            --border-hover: rgba(139, 92, 246, 0.55);
+
+            --text: #ffffff;
+            --muted: #9297a5;
+
+            --accent: #8b5cf6;
+            --accent-light: #a78bfa;
+
+            --green: #6ee7b7;
+            --red: #fb7185;
+
+            --radius: 24px;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            min-height: 100vh;
+
+            font-family:
+                Inter,
+                ui-sans-serif,
+                system-ui,
+                -apple-system,
+                BlinkMacSystemFont,
+                "Segoe UI",
+                sans-serif;
+
+            color: var(--text);
+
+            background:
+                radial-gradient(
+                    circle at 50% -10%,
+                    rgba(139, 92, 246, 0.16),
+                    transparent 32%
+                ),
+                radial-gradient(
+                    circle at 0% 50%,
+                    rgba(99, 102, 241, 0.07),
+                    transparent 28%
+                ),
+                var(--bg);
+
+            overflow-x: hidden;
+        }
+
+        /* =========================
+           BACKGROUND
+        ========================= */
+
+        .background {
+            position: fixed;
+            inset: 0;
+
+            pointer-events: none;
+
+            overflow: hidden;
+
+            z-index: -1;
+        }
+
+        .grid {
+            position: absolute;
+            inset: 0;
+
+            background-image:
+                linear-gradient(
+                    rgba(255, 255, 255, 0.022) 1px,
+                    transparent 1px
+                ),
+                linear-gradient(
+                    90deg,
+                    rgba(255, 255, 255, 0.022) 1px,
+                    transparent 1px
+                );
+
+            background-size: 70px 70px;
+
+            mask-image:
+                linear-gradient(
+                    to bottom,
+                    black,
+                    transparent 85%
+                );
+        }
+
+        .orb {
+            position: absolute;
+
+            width: 360px;
+            height: 360px;
+
+            border-radius: 50%;
+
+            background: rgba(139, 92, 246, 0.07);
+
+            filter: blur(90px);
+
+            animation: float 12s ease-in-out infinite;
+        }
+
+        .orb.one {
+            top: 8%;
+            left: -130px;
+        }
+
+        .orb.two {
+            right: -130px;
+            bottom: 8%;
+
+            animation-delay: -5s;
+        }
+
+        @keyframes float {
+            0%,
+            100% {
+                transform: translate(0, 0);
+            }
+
+            50% {
+                transform: translate(35px, -25px);
+            }
+        }
+
+        /* =========================
+           HEADER
+        ========================= */
+
+        header {
+            position: sticky;
+            top: 0;
+
+            z-index: 100;
+
+            width: 100%;
+
+            padding: 19px 6%;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: space-between;
+
+            border-bottom: 1px solid var(--border);
+
+            background: rgba(6, 7, 11, 0.72);
+
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+        }
+
+        .logo {
+            color: white;
+
+            font-size: 19px;
+
+            font-weight: 900;
+
+            text-decoration: none;
+
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: var(--accent-light);
+        }
+
+        .back-button {
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+            padding: 9px 14px;
+
+            color: var(--muted);
+
+            text-decoration: none;
+
+            border: 1px solid var(--border);
+
+            border-radius: 999px;
+
+            background: rgba(255, 255, 255, 0.03);
+
+            font-size: 13px;
+
+            transition:
+                color 0.25s ease,
+                background 0.25s ease,
+                border-color 0.25s ease,
+                transform 0.25s ease;
+        }
+
+        .back-button:hover {
+            color: white;
+
+            background:
+                rgba(139, 92, 246, 0.1);
+
+            border-color:
+                var(--border-hover);
+
+            transform:
+                translateX(-3px);
+        }
+
+        /* =========================
+           MAIN
+        ========================= */
+
+        main {
+            width: min(1180px, 92%);
+
+            margin: 0 auto;
+
+            padding:
+                75px 0
+                80px;
+        }
+
+        /* =========================
+           HERO
+        ========================= */
+
+        .page-hero {
+            text-align: center;
+
+            margin-bottom: 55px;
+
+            animation:
+                fadeUp 0.8s
+                cubic-bezier(.16, 1, .3, 1)
+                both;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+
+            padding: 8px 14px;
+
+            margin-bottom: 20px;
+
+            color: var(--accent-light);
+
+            border: 1px solid
+                rgba(139, 92, 246, 0.18);
+
+            border-radius: 999px;
+
+            background:
+                rgba(139, 92, 246, 0.06);
+
+            font-size: 12px;
+
+            font-weight: 700;
+
+            text-transform: uppercase;
+
+            letter-spacing: 1px;
+        }
+
+        h1 {
+            font-size:
+                clamp(45px, 8vw, 80px);
+
+            line-height: 0.95;
+
+            letter-spacing: -5px;
+
+            font-weight: 950;
+
+            margin-bottom: 22px;
+        }
+
+        h1 span {
+            background:
+                linear-gradient(
+                    135deg,
+                    white,
+                    var(--accent-light),
+                    var(--accent)
+                );
+
+            background-size: 200% 200%;
+
+            -webkit-background-clip: text;
+            background-clip: text;
+
+            color: transparent;
+
+            animation:
+                gradientMove 5s ease infinite;
+        }
+
+        .description {
+            max-width: 650px;
+
+            margin: 0 auto;
+
+            color: var(--muted);
+
+            font-size: 16px;
+
+            line-height: 1.7;
+        }
+
+        @keyframes gradientMove {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+
+                transform:
+                    translateY(25px);
+
+                filter: blur(5px);
+            }
+
+            to {
+                opacity: 1;
+
+                transform:
+                    translateY(0);
+
+                filter: blur(0);
+            }
+        }
+
+        /* =========================
+           SEARCH
+        ========================= */
+
+        .controls {
+            margin-bottom: 22px;
+        }
+
+        .search {
+            position: relative;
+        }
+
+        .search input {
+            width: 100%;
+
+            height: 52px;
+
+            padding:
+                0 18px
+                0 48px;
+
+            color: white;
+
+            outline: none;
+
+            border: 1px solid var(--border);
+
+            border-radius: 17px;
+
+            background: var(--surface);
+
+            font-size: 14px;
+
+            backdrop-filter: blur(15px);
+
+            transition:
+                border-color 0.25s ease,
+                box-shadow 0.25s ease;
+        }
+
+        .search input::placeholder {
+            color: #666b79;
+        }
+
+        .search input:focus {
+            border-color:
+                rgba(139, 92, 246, 0.5);
+
+            box-shadow:
+                0 0 0 4px
+                rgba(139, 92, 246, 0.08);
+        }
+
+        .search-icon {
+            position: absolute;
+
+            left: 18px;
+            top: 50%;
+
+            transform:
+                translateY(-50%);
+
+            color: #666b79;
+
+            font-size: 17px;
+
+            pointer-events: none;
+        }
+
+        /* =========================
+           CATEGORIES
+        ========================= */
+
+        .categories {
+            display: flex;
+
+            gap: 9px;
+
+            margin-bottom: 35px;
+
+            padding-bottom: 4px;
+
+            overflow-x: auto;
+
+            scrollbar-width: none;
+        }
+
+        .categories::-webkit-scrollbar {
+            display: none;
+        }
+
+        .category {
+            flex-shrink: 0;
+
+            padding: 10px 16px;
+
+            color: var(--muted);
+
+            border: 1px solid var(--border);
+
+            border-radius: 999px;
+
+            background:
+                rgba(255, 255, 255, 0.025);
+
+            cursor: pointer;
+
+            font-size: 13px;
+
+            font-weight: 700;
+
+            transition:
+                color 0.25s ease,
+                background 0.25s ease,
+                border-color 0.25s ease,
+                transform 0.25s ease;
+        }
+
+        .category:hover {
+            color: white;
+
+            border-color:
+                rgba(139, 92, 246, 0.3);
+
+            transform:
+                translateY(-2px);
+        }
+
+        .category.active {
+            color: white;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(139, 92, 246, 0.24),
+                    rgba(139, 92, 246, 0.09)
+                );
+
+            border-color:
+                rgba(139, 92, 246, 0.5);
+
+            box-shadow:
+                0 0 22px
+                rgba(139, 92, 246, 0.09);
+        }
+
+        /* =========================
+           SCHEMATIC GRID
+        ========================= */
+
+        .schematic-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, minmax(0, 1fr));
+
+            gap: 18px;
+        }
+
+        /* =========================
+           SCHEMATIC CARD
+        ========================= */
+
+        .schematic-card {
+            position: relative;
+
+            display: flex;
+
+            flex-direction: column;
+
+            min-height: 360px;
+
+            background: var(--surface);
+
+            border: 1px solid var(--border);
+
+            border-radius: var(--radius);
+
+            overflow: hidden;
+
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+
+            transition:
+                transform 0.35s
+                    cubic-bezier(.16, 1, .3, 1),
+                border-color 0.35s ease,
+                box-shadow 0.35s ease,
+                background 0.35s ease;
+
+            animation:
+                cardIn 0.7s
+                    cubic-bezier(.16, 1, .3, 1)
+                    both;
+        }
+
+        .schematic-card:hover {
+            transform:
+                translateY(-7px);
+
+            background:
+                var(--surface-hover);
+
+            border-color:
+                var(--border-hover);
+
+            box-shadow:
+                0 25px 70px
+                rgba(0, 0, 0, 0.35),
+                0 0 35px
+                rgba(139, 92, 246, 0.07);
+        }
+
+        @keyframes cardIn {
+            from {
+                opacity: 0;
+
+                transform:
+                    translateY(25px)
+                    scale(0.97);
+            }
+
+            to {
+                opacity: 1;
+
+                transform:
+                    translateY(0)
+                    scale(1);
+            }
+        }
+
+        /* =========================
+           PREVIEW
+        ========================= */
+
+        .preview {
+            position: relative;
+
+            height: 180px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            overflow: hidden;
+
+            background:
+                radial-gradient(
+                    circle at 50% 40%,
+                    rgba(139, 92, 246, 0.2),
+                    transparent 55%
+                ),
+                #0b0d13;
+        }
+
+        .preview::before {
+            content: "";
+
+            position: absolute;
+
+            inset: 0;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(255, 255, 255, 0.05),
+                    transparent 45%,
+                    rgba(139, 92, 246, 0.07)
+                );
+        }
+
+        .preview-icon {
+            position: relative;
+
+            width: 82px;
+            height: 82px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 24px;
+
+            border: 1px solid
+                rgba(167, 139, 250, 0.25);
+
+            background:
+                rgba(139, 92, 246, 0.12);
+
+            font-size: 35px;
+
+            box-shadow:
+                0 0 45px
+                rgba(139, 92, 246, 0.13);
+
+            transition:
+                transform 0.4s ease;
+        }
+
+        .schematic-card:hover
+        .preview-icon {
+            transform:
+                scale(1.08)
+                rotate(-4deg);
+        }
+
+        .tag {
+            position: absolute;
+
+            top: 14px;
+            left: 14px;
+
+            padding: 6px 9px;
+
+            color: white;
+
+            border: 1px solid
+                rgba(255, 255, 255, 0.09);
+
+            border-radius: 999px;
+
+            background:
+                rgba(0, 0, 0, 0.35);
+
+            backdrop-filter: blur(10px);
+
+            font-size: 10px;
+
+            font-weight: 800;
+
+            text-transform: uppercase;
+
+            letter-spacing: 0.5px;
+        }
+
+        /* =========================
+           CONTENT
+        ========================= */
+
+        .schematic-content {
+            display: flex;
+
+            flex-direction: column;
+
+            flex: 1;
+
+            padding: 21px;
+        }
+
+        .schematic-title {
+            margin-bottom: 7px;
+
+            font-size: 18px;
+
+            font-weight: 850;
+        }
+
+        .schematic-description {
+            margin-bottom: 16px;
+
+            color: var(--muted);
+
+            font-size: 13px;
+
+            line-height: 1.55;
+        }
+
+        .schematic-info {
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 7px;
+
+            margin-bottom: 20px;
+        }
+
+        .info {
+            padding: 5px 9px;
+
+            color: #858a99;
+
+            border: 1px solid var(--border);
+
+            border-radius: 8px;
+
+            background:
+                rgba(255, 255, 255, 0.025);
+
+            font-size: 10px;
+
+            font-weight: 700;
+        }
+
+        .schematic-bottom {
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 10px;
+
+            margin-top: auto;
+        }
+
+        /* =========================
+           VOTES
+        ========================= */
+
+        .votes {
+            display: flex;
+
+            gap: 7px;
+        }
+
+        .vote {
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 5px;
+
+            padding: 8px 10px;
+
+            color: #777c8b;
+
+            border: 1px solid var(--border);
+
+            border-radius: 11px;
+
+            background:
+                rgba(255, 255, 255, 0.025);
+
+            cursor: pointer;
+
+            font-size: 12px;
+
+            transition:
+                color 0.2s ease,
+                border-color 0.2s ease,
+                background 0.2s ease,
+                transform 0.2s ease;
+        }
+
+        .vote:hover {
+            transform:
+                translateY(-2px);
+        }
+
+        .vote.like:hover {
+            color: var(--green);
+
+            border-color:
+                rgba(110, 231, 183, 0.3);
+
+            background:
+                rgba(110, 231, 183, 0.05);
+        }
+
+        .vote.dislike:hover {
+            color: var(--red);
+
+            border-color:
+                rgba(251, 113, 133, 0.3);
+
+            background:
+                rgba(251, 113, 133, 0.05);
+        }
+
+        /* =========================
+           PREVIEW BUTTON
+        ========================= */
+
+        .preview-button {
+            display: inline-flex;
+
+            align-items: center;
+            justify-content: center;
+
+            gap: 7px;
+
+            padding: 10px 14px;
+
+            color: white;
+
+            text-decoration: none;
+
+            border: 1px solid
+                rgba(139, 92, 246, 0.35);
+
+            border-radius: 12px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(139, 92, 246, 0.22),
+                    rgba(139, 92, 246, 0.08)
+                );
+
+            font-size: 12px;
+
+            font-weight: 800;
+
+            cursor: pointer;
+
+            transition:
+                transform 0.25s ease,
+                background 0.25s ease,
+                box-shadow 0.25s ease;
+        }
+
+        .preview-button:hover {
+            transform:
+                translateY(-2px);
+
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(139, 92, 246, 0.35),
+                    rgba(139, 92, 246, 0.13)
+                );
+
+            box-shadow:
+                0 8px 25px
+                rgba(139, 92, 246, 0.14);
+        }
+
+        /* =========================
+           EMPTY
+        ========================= */
+
+        .empty {
+            display: none;
+
+            padding: 70px 20px;
+
+            text-align: center;
+
+            color: var(--muted);
+
+            border: 1px dashed var(--border);
+
+            border-radius: var(--radius);
+        }
+
+        .empty-icon {
+            margin-bottom: 12px;
+
+            font-size: 35px;
+        }
+
+        .empty h2 {
+            margin-bottom: 7px;
+
+            color: white;
+
+            font-size: 18px;
+        }
+
+        .empty p {
+            font-size: 13px;
+        }
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        footer {
+            padding:
+                0 20px
+                35px;
+
+            color: #555a68;
+
+            text-align: center;
+
+            font-size: 12px;
+        }
+
+        footer strong {
+            color: #777c8c;
+        }
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 950px) {
+            .schematic-grid {
+                grid-template-columns:
+                    repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 650px) {
+            header {
+                padding:
+                    17px 5%;
+            }
+
+            main {
+                width: 92%;
+
+                padding-top: 55px;
+            }
+
+            h1 {
+                letter-spacing: -4px;
+            }
+
+            .schematic-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .schematic-card {
+                min-height: 340px;
+            }
+
+            .preview {
+                height: 165px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Background -->
+    <div class="background">
+        <div class="grid"></div>
+
+        <div class="orb one"></div>
+        <div class="orb two"></div>
+    </div>
+
+    <!-- Header -->
+    <header>
+
+        <a
+            class="logo"
+            href="../index.html"
+        >
+            The<span>Anomalie</span>
+        </a>
+
+        <a
+            class="back-button"
+            href="../index.html"
+        >
+            ← Accueil
+        </a>
+
+    </header>
+
+    <!-- Main -->
+    <main>
+
+        <!-- Hero -->
+        <section class="page-hero">
+
+            <div class="eyebrow">
+                🧩 Anomaly Schematics
+            </div>
+
+            <h1>
+                <span>SCHEMATICS</span>
+            </h1>
+
+            <p class="description">
+                Discover builds and creations in
+                <strong>.bloxdschematic</strong> format,
+                created and curated by TheAnomalie.
+            </p>
+
+        </section>
+
+        <!-- Search -->
+        <div class="controls">
+
+            <div class="search">
+
+                <div class="search-icon">
+                    🔍
+                </div>
+
+                <input
+                    id="searchInput"
+                    type="search"
+                    placeholder="Search a schematic..."
+                    autocomplete="off"
+                >
+
+            </div>
+
+        </div>
+
+        <!-- Categories -->
+        <div class="categories">
+
+            <button
+                class="category active"
+                data-category="all"
+            >
+                ALL
+            </button>
+
+            <button
+                class="category"
+                data-category="bases"
+            >
+                BASES
+            </button>
+
+            <button
+                class="category"
+                data-category="castles"
+            >
+                CHÂTEAUX
+            </button>
+
+            <button
+                class="category"
+                data-category="factories"
+            >
+                USINES
+            </button>
+
+            <button
+                class="category"
+                data-category="cities"
+            >
+                VILLES
+            </button>
+
+            <button
+                class="category"
+                data-category="pvp"
+            >
+                PVP
+            </button>
+
+            <button
+                class="category"
+                data-category="bedwars"
+            >
+                BEDWARS
+            </button>
+
+            <button
+                class="category"
+                data-category="nature"
+            >
+                NATURE
+            </button>
+
+        </div>
+
+        <!-- Schematic Grid -->
+        <section
+            class="schematic-grid"
+            id="schematicGrid"
+        >
+
+            <!-- SCHEMATIC 1 -->
+
+            <article
+                class="schematic-card"
+                data-categories="bases pvp"
+                data-name="anomaly starter base"
+            >
+
+                <div class="preview">
+
+                    <div class="tag">
+                        BASE
+                    </div>
+
+                    <div class="preview-icon">
+                        🏠
+                    </div>
+
+                </div>
+
+                <div class="schematic-content">
+
+                    <h2 class="schematic-title">
+                        Anomaly Starter Base
+                    </h2>
+
+                    <p class="schematic-description">
+                        A compact starter base designed for
+                        survival and PvP worlds.
+                    </p>
+
+                    <div class="schematic-info">
+
+                        <span class="info">
+                            20 × 20
+                        </span>
+
+                        <span class="info">
+                            .bloxdschematic
+                        </span>
+
+                        <span class="info">
+                            Base
+                        </span>
+
+                    </div>
+
+                    <div class="schematic-bottom">
+
+                        <div class="votes">
+
+                            <button
+                                class="vote like"
+                                type="button"
+                            >
+                                👍 <span>0</span>
+                            </button>
+
+                            <button
+                                class="vote dislike"
+                                type="button"
+                            >
+                                👎 <span>0</span>
+                            </button>
+
+                        </div>
+
+                        <button
+                            class="preview-button"
+                            type="button"
+                            onclick="comingSoon()"
+                        >
+                            Preview →
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+            <!-- SCHEMATIC 2 -->
+
+            <article
+                class="schematic-card"
+                data-categories="castles"
+                data-name="anomaly medieval castle"
+            >
+
+                <div class="preview">
+
+                    <div class="tag">
+                        CASTLE
+                    </div>
+
+                    <div class="preview-icon">
+                        🏰
+                    </div>
+
+                </div>
+
+                <div class="schematic-content">
+
+                    <h2 class="schematic-title">
+                        Medieval Castle
+                    </h2>
+
+                    <p class="schematic-description">
+                        A large medieval castle with towers,
+                        walls and a central courtyard.
+                    </p>
+
+                    <div class="schematic-info">
+
+                        <span class="info">
+                            40 × 40
+                        </span>
+
+                        <span class="info">
+                            .bloxdschematic
+                        </span>
+
+                        <span class="info">
+                            Medieval
+                        </span>
+
+                    </div>
+
+                    <div class="schematic-bottom">
+
+                        <div class="votes">
+
+                            <button
+                                class="vote like"
+                                type="button"
+                            >
+                                👍 <span>0</span>
+                            </button>
+
+                            <button
+                                class="vote dislike"
+                                type="button"
+                            >
+                                👎 <span>0</span>
+                            </button>
+
+                        </div>
+
+                        <button
+                            class="preview-button"
+                            type="button"
+                            onclick="comingSoon()"
+                        >
+                            Preview →
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+            <!-- SCHEMATIC 3 -->
+
+            <article
+                class="schematic-card"
+                data-categories="factories"
+                data-name="anomaly factory"
+            >
+
+                <div class="preview">
+
+                    <div class="tag">
+                        FACTORY
+                    </div>
+
+                    <div class="preview-icon">
+                        🏭
+                    </div>
+
+                </div>
+
+                <div class="schematic-content">
+
+                    <h2 class="schematic-title">
+                        Anomaly Factory
+                    </h2>
+
+                    <p class="schematic-description">
+                        Industrial factory build suitable for
+                        tycoon and creative projects.
+                    </p>
+
+                    <div class="schematic-info">
+
+                        <span class="info">
+                            30 × 30
+                        </span>
+
+                        <span class="info">
+                            .bloxdschematic
+                        </span>
+
+                        <span class="info">
+                            Factory
+                        </span>
+
+                    </div>
+
+                    <div class="schematic-bottom">
+
+                        <div class="votes">
+
+                            <button
+                                class="vote like"
+                                type="button"
+                            >
+                                👍 <span>0</span>
+                            </button>
+
+                            <button
+                                class="vote dislike"
+                                type="button"
+                            >
+                                👎 <span>0</span>
+                            </button>
+
+                        </div>
+
+                        <button
+                            class="preview-button"
+                            type="button"
+                            onclick="comingSoon()"
+                        >
+                            Preview →
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+            <!-- SCHEMATIC 4 -->
+
+            <article
+                class="schematic-card"
+                data-categories="cities"
+                data-name="anomaly city"
+            >
+
+                <div class="preview">
+
+                    <div class="tag">
+                        CITY
+                    </div>
+
+                    <div class="preview-icon">
+                        🌆
+                    </div>
+
+                </div>
+
+                <div class="schematic-content">
+
+                    <h2 class="schematic-title">
+                        Anomaly City
+                    </h2>
+
+                    <p class="schematic-description">
+                        Modern city block designed for large
+                        creative worlds.
+                    </p>
+
+                    <div class="schematic-info">
+
+                        <span class="info">
+                            50 × 50
+                        </span>
+
+                        <span class="info">
+                            .bloxdschematic
+                        </span>
+
+                        <span class="info">
+                            Modern
+                        </span>
+
+                    </div>
+
+                    <div class="schematic-bottom">
+
+                        <div class="votes">
+
+                            <button
+                                class="vote like"
+                                type="button"
+                            >
+                                👍 <span>0</span>
+                            </button>
+
+                            <button
+                                class="vote dislike"
+                                type="button"
+                            >
+                                👎 <span>0</span>
+                            </button>
+
+                        </div>
+
+                        <button
+                            class="preview-button"
+                            type="button"
+                            onclick="comingSoon()"
+                        >
+                            Preview →
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+            <!-- SCHEMATIC 5 -->
+
+            <article
+                class="schematic-card"
+                data-categories="pvp"
+                data-name="pvp arena"
+            >
+
+                <div class="preview">
+
+                    <div class="tag">
+                        PVP
+                    </div>
+
+                    <div class="preview-icon">
+                        ⚔️
+                    </div>
+
+                </div>
+
+                <div class="schematic-content">
+
+                    <h2 class="schematic-title">
+                        PvP Arena
+                    </h2>
+
+                    <p class="schematic-description">
+                        Compact arena layout for PvP practice
+                        and custom games.
+                    </p>
+
+                    <div class="schematic-info">
+
+                        <span class="info">
+                            35 × 35
+                        </span>
+
+                        <span class="info">
+                            .bloxdschematic
+                        </span>
+
+                        <span class="info">
+                            PvP
+                        </span>
+
+                    </div>
+
+                    <div class="schematic-bottom">
+
+                        <div class="votes">
+
+                            <button
+                                class="vote like"
+                                type="button"
+                            >
+                                👍 <span>0</span>
+                            </button>
+
+                            <button
+                                class="vote dislike"
+                                type="button"
+                            >
+                                👎 <span>0</span>
+                            </button>
+
+                        </div>
+
+                        <button
+                            class="preview-button"
+                            type="button"
+                            onclick="comingSoon()"
+                        >
+                            Preview →
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+            <!-- SCHEMATIC 6 -->
+
+            <article
+                class="schematic-card"
+                data-categories="bedwars"
+                data-name="bedwars base"
+            >
+
+                <div class="preview">
+
+                    <div class="tag">
+                        BEDWARS
+                    </div>
+
+                    <div class="preview-icon">
+                        🛏️
+                    </div>
+
+                </div>
+
+                <div class="schematic-content">
+
+                    <h2 class="schematic-title">
+                        BedWars Base
+                    </h2>
+
+                    <p class="schematic-description">
+                        A compact base concept for custom
+                        BedWars maps.
+                    </p>
+
+                    <div class="schematic-info">
+
+                        <span class="info">
+                            25 × 25
+                        </span>
+
+                        <span class="info">
+                            .bloxdschematic
+                        </span>
+
+                        <span class="info">
+                            BedWars
+                        </span>
+
+                    </div>
+
+                    <div class="schematic-bottom">
+
+                        <div class="votes">
+
+                            <button
+                                class="vote like"
+                                type="button"
+                            >
+                                👍 <span>0</span>
+                            </button>
+
+                            <button
+                                class="vote dislike"
+                                type="button"
+                            >
+                                👎 <span>0</span>
+                            </button>
+
+                        </div>
+
+                        <button
+                            class="preview-button"
+                            type="button"
+                            onclick="comingSoon()"
+                        >
+                            Preview →
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+            <!-- SCHEMATIC 7 -->
+
+            <article
+                class="schematic-card"
+                data-categories="nature"
+                data-name="forest camp"
+            >
+
+                <div class="preview">
+
+                    <div class="tag">
+                        NATURE
+                    </div>
+
+                    <div class="preview-icon">
+                        🌲
+                    </div>
+
+                </div>
+
+                <div class="schematic-content">
+
+                    <h2 class="schematic-title">
+                        Forest Camp
+                    </h2>
+
+                    <p class="schematic-description">
+                        Small forest camp with cabins and
+                        decorative terrain.
+                    </p>
+
+                    <div class="schematic-info">
+
+                        <span class="info">
+                            30 × 30
+                        </span>
+
+                        <span class="info">
+                            .bloxdschematic
+                        </span>
+
+                        <span class="info">
+                            Nature
+                        </span>
+
+                    </div>
+
+                    <div class="schematic-bottom">
+
+                        <div class="votes">
+
+                            <button
+                                class="vote like"
+                                type="button"
+                            >
+                                👍 <span>0</span>
+                            </button>
+
+                            <button
+                                class="vote dislike"
+                                type="button"
+                            >
+                                👎 <span>0</span>
+                            </button>
+
+                        </div>
+
+                        <button
+                            class="preview-button"
+                            type="button"
+                            onclick="comingSoon()"
+                        >
+                            Preview →
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+        </section>
+
+        <!-- Empty -->
+        <div
+            class="empty"
+            id="empty"
+        >
+
+            <div class="empty-icon">
+                🔎
+            </div>
+
+            <h2>
+                Aucun schematic trouvé
+            </h2>
+
+            <p>
+                Essaie une autre recherche ou une autre catégorie.
+            </p>
+
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        BY <strong>ANOMALY STUDIOS</strong>
+    </footer>
+
+    <script>
+        const categories =
+            document.querySelectorAll(".category");
+
+        const cards =
+            document.querySelectorAll(".schematic-card");
+
+        const searchInput =
+            document.getElementById("searchInput");
+
+        const empty =
+            document.getElementById("empty");
+
+        let activeCategory = "all";
+
+        function filterSchematics() {
+            const search =
+                searchInput.value
+                    .toLowerCase()
+                    .trim();
+
+            let visible = 0;
+
+            cards.forEach((card) => {
+
+                const name =
+                    card.dataset.name
+                        .toLowerCase();
+
+                const cardCategories =
+                    card.dataset.categories
+                        .toLowerCase()
+                        .split(" ");
+
+                const matchesCategory =
+                    activeCategory === "all" ||
+                    cardCategories.includes(
+                        activeCategory
+                    );
+
+                const matchesSearch =
+                    name.includes(search);
+
+                if (
+                    matchesCategory &&
+                    matchesSearch
+                ) {
+                    card.style.display =
+                        "flex";
+
+                    visible++;
+
+                    card.style.animation =
+                        "none";
+
+                    void card.offsetWidth;
+
+                    card.style.animation =
+                        "cardIn 0.45s cubic-bezier(.16, 1, .3, 1) both";
+
+                } else {
+                    card.style.display =
+                        "none";
+                }
+            });
+
+            empty.style.display =
+                visible === 0
+                    ? "block"
+                    : "none";
+        }
+
+        categories.forEach((category) => {
+
+            category.addEventListener(
+                "click",
+                () => {
+
+                    categories.forEach(
+                        (item) => {
+                            item.classList.remove(
+                                "active"
+                            );
+                        }
+                    );
+
+                    category.classList.add(
+                        "active"
+                    );
+
+                    activeCategory =
+                        category.dataset.category;
+
+                    filterSchematics();
+                }
+            );
+
+        });
+
+        searchInput.addEventListener(
+            "input",
+            filterSchematics
+        );
+
+        /* =========================
+           LOCAL VOTES
+        ========================= */
+
+        document
+            .querySelectorAll(".vote")
+            .forEach((button) => {
+
+                button.addEventListener(
+                    "click",
+                    () => {
+
+                        const counter =
+                            button.querySelector(
+                                "span"
+                            );
+
+                        let value =
+                            Number(
+                                counter.textContent
+                            );
+
+                        value++;
+
+                        counter.textContent =
+                            value;
+
+                        button.style.transform =
+                            "scale(1.08)";
+
+                        setTimeout(() => {
+
+                            button.style.transform =
+                                "";
+
+                        }, 180);
+
+                    }
+                );
+
+            });
+
+        /* =========================
+           COMING SOON
+        ========================= */
+
+        function comingSoon() {
+            alert(
+                "🚧 Preview bientôt disponible !"
+            );
+        }
+    </script>
+
+</body>
+</html>
+```
