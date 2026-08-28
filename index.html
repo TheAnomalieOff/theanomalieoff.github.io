@@ -1,1 +1,918 @@
+```html
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <title>TheAnomalie — Anomaly Studios</title>
+
+    <meta
+        name="description"
+        content="TheAnomalie — Texture Packs, Schematics, Text Tutorials & Tips."
+    >
+
+    <style>
+        /* ==============================
+           RESET
+        ============================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #06070b;
+            --bg-secondary: #0b0d13;
+
+            --card: rgba(16, 18, 27, 0.72);
+            --card-hover: rgba(25, 28, 40, 0.9);
+
+            --border: rgba(255, 255, 255, 0.08);
+            --border-hover: rgba(139, 92, 246, 0.55);
+
+            --text: #ffffff;
+            --muted: #8e93a3;
+
+            --accent: #8b5cf6;
+            --accent-light: #a78bfa;
+
+            --radius: 26px;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            min-height: 100vh;
+
+            font-family:
+                Inter,
+                ui-sans-serif,
+                system-ui,
+                -apple-system,
+                BlinkMacSystemFont,
+                "Segoe UI",
+                sans-serif;
+
+            color: var(--text);
+
+            background:
+                radial-gradient(
+                    circle at 50% -10%,
+                    rgba(139, 92, 246, 0.18),
+                    transparent 35%
+                ),
+                radial-gradient(
+                    circle at 10% 60%,
+                    rgba(99, 102, 241, 0.08),
+                    transparent 30%
+                ),
+                radial-gradient(
+                    circle at 90% 80%,
+                    rgba(168, 85, 247, 0.07),
+                    transparent 30%
+                ),
+                var(--bg);
+
+            overflow-x: hidden;
+        }
+
+        /* ==============================
+           ANIMATED BACKGROUND
+        ============================== */
+
+        .background {
+            position: fixed;
+            inset: 0;
+
+            pointer-events: none;
+
+            overflow: hidden;
+
+            z-index: -1;
+        }
+
+        .orb {
+            position: absolute;
+
+            width: 350px;
+            height: 350px;
+
+            border-radius: 50%;
+
+            background: rgba(139, 92, 246, 0.08);
+
+            filter: blur(80px);
+
+            animation: float 12s ease-in-out infinite;
+        }
+
+        .orb.one {
+            top: 10%;
+            left: -100px;
+        }
+
+        .orb.two {
+            right: -120px;
+            bottom: 10%;
+
+            animation-delay: -5s;
+        }
+
+        .orb.three {
+            width: 250px;
+            height: 250px;
+
+            top: 45%;
+            left: 45%;
+
+            animation-delay: -8s;
+        }
+
+        @keyframes float {
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            50% {
+                transform: translate(40px, -30px) scale(1.12);
+            }
+        }
+
+        /* ==============================
+           GRID
+        ============================== */
+
+        .grid {
+            position: absolute;
+            inset: 0;
+
+            background-image:
+                linear-gradient(
+                    rgba(255, 255, 255, 0.025) 1px,
+                    transparent 1px
+                ),
+                linear-gradient(
+                    90deg,
+                    rgba(255, 255, 255, 0.025) 1px,
+                    transparent 1px
+                );
+
+            background-size: 70px 70px;
+
+            mask-image: linear-gradient(
+                to bottom,
+                black,
+                transparent 75%
+            );
+        }
+
+        /* ==============================
+           HEADER
+        ============================== */
+
+        header {
+            position: sticky;
+            top: 0;
+
+            z-index: 100;
+
+            width: 100%;
+
+            padding: 20px 6%;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            border-bottom: 1px solid var(--border);
+
+            background: rgba(6, 7, 11, 0.68);
+
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+        }
+
+        .logo {
+            font-size: 19px;
+
+            font-weight: 900;
+
+            letter-spacing: -0.6px;
+        }
+
+        .logo span {
+            color: var(--accent-light);
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            color: var(--muted);
+
+            font-size: 13px;
+        }
+
+        .online-dot {
+            width: 7px;
+            height: 7px;
+
+            border-radius: 50%;
+
+            background: #8b5cf6;
+
+            box-shadow:
+                0 0 8px #8b5cf6,
+                0 0 18px rgba(139, 92, 246, 0.6);
+
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.45;
+            }
+        }
+
+        /* ==============================
+           MAIN
+        ============================== */
+
+        main {
+            width: 100%;
+        }
+
+        .hero {
+            min-height: calc(100vh - 70px);
+
+            display: flex;
+            flex-direction: column;
+
+            align-items: center;
+            justify-content: center;
+
+            text-align: center;
+
+            padding: 90px 20px;
+        }
+
+        /* ==============================
+           BADGE
+        ============================== */
+
+        .badge {
+            display: inline-flex;
+
+            align-items: center;
+            gap: 9px;
+
+            padding: 9px 16px;
+
+            margin-bottom: 28px;
+
+            border: 1px solid var(--border);
+
+            border-radius: 999px;
+
+            background: rgba(255, 255, 255, 0.035);
+
+            color: var(--muted);
+
+            font-size: 13px;
+
+            animation: fadeDown 0.8s ease both;
+        }
+
+        .badge span {
+            color: white;
+        }
+
+        @keyframes fadeDown {
+            from {
+                opacity: 0;
+                transform: translateY(-15px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ==============================
+           TITLE
+        ============================== */
+
+        h1 {
+            font-size: clamp(55px, 10vw, 115px);
+
+            line-height: 0.9;
+
+            font-weight: 950;
+
+            letter-spacing: -7px;
+
+            margin-bottom: 30px;
+
+            animation: titleIn 1s cubic-bezier(.16, 1, .3, 1) both;
+        }
+
+        h1 span {
+            background:
+                linear-gradient(
+                    135deg,
+                    #ffffff,
+                    #a78bfa,
+                    #8b5cf6
+                );
+
+            -webkit-background-clip: text;
+            background-clip: text;
+
+            color: transparent;
+
+            background-size: 200% 200%;
+
+            animation: gradientMove 5s ease infinite;
+        }
+
+        @keyframes gradientMove {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        @keyframes titleIn {
+            from {
+                opacity: 0;
+
+                transform:
+                    translateY(35px)
+                    scale(0.95);
+
+                filter: blur(10px);
+            }
+
+            to {
+                opacity: 1;
+
+                transform:
+                    translateY(0)
+                    scale(1);
+
+                filter: blur(0);
+            }
+        }
+
+        /* ==============================
+           SUBTITLE
+        ============================== */
+
+        .subtitle {
+            max-width: 650px;
+
+            margin-bottom: 55px;
+
+            color: var(--muted);
+
+            font-size: clamp(16px, 2vw, 19px);
+
+            line-height: 1.7;
+
+            animation: fadeUp 1s 0.25s ease both;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+
+                transform: translateY(0);
+            }
+        }
+
+        /* ==============================
+           NAVIGATION
+        ============================== */
+
+        .navigation {
+            width: min(100%, 900px);
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, minmax(0, 1fr));
+
+            gap: 18px;
+        }
+
+        /* ==============================
+           NAV CARD
+        ============================== */
+
+        .nav-card {
+            position: relative;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 18px;
+
+            min-height: 105px;
+
+            padding: 24px;
+
+            text-align: left;
+
+            color: var(--text);
+
+            text-decoration: none;
+
+            background: var(--card);
+
+            border: 1px solid var(--border);
+
+            border-radius: var(--radius);
+
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+
+            overflow: hidden;
+
+            isolation: isolate;
+
+            transition:
+                transform 0.35s cubic-bezier(.16, 1, .3, 1),
+                border-color 0.35s ease,
+                background 0.35s ease,
+                box-shadow 0.35s ease;
+
+            animation:
+                cardIn 0.8s cubic-bezier(.16, 1, .3, 1)
+                both;
+        }
+
+        .nav-card:nth-child(1) {
+            animation-delay: 0.35s;
+        }
+
+        .nav-card:nth-child(2) {
+            animation-delay: 0.45s;
+        }
+
+        .nav-card:nth-child(3) {
+            animation-delay: 0.55s;
+        }
+
+        .nav-card:nth-child(4) {
+            animation-delay: 0.65s;
+        }
+
+        @keyframes cardIn {
+            from {
+                opacity: 0;
+
+                transform:
+                    translateY(35px)
+                    scale(0.96);
+            }
+
+            to {
+                opacity: 1;
+
+                transform:
+                    translateY(0)
+                    scale(1);
+            }
+        }
+
+        /* ==============================
+           CARD LIGHT
+        ============================== */
+
+        .nav-card::before {
+            content: "";
+
+            position: absolute;
+
+            width: 180px;
+            height: 180px;
+
+            top: -100px;
+            right: -70px;
+
+            border-radius: 50%;
+
+            background: rgba(139, 92, 246, 0.18);
+
+            filter: blur(45px);
+
+            opacity: 0;
+
+            transition:
+                opacity 0.4s ease,
+                transform 0.5s ease;
+
+            z-index: -1;
+        }
+
+        .nav-card::after {
+            content: "";
+
+            position: absolute;
+
+            inset: 0;
+
+            border-radius: inherit;
+
+            background:
+                linear-gradient(
+                    120deg,
+                    transparent 25%,
+                    rgba(255, 255, 255, 0.07),
+                    transparent 75%
+                );
+
+            transform: translateX(-120%);
+
+            transition:
+                transform 0.8s ease;
+
+            pointer-events: none;
+        }
+
+        .nav-card:hover {
+            transform: translateY(-8px);
+
+            background: var(--card-hover);
+
+            border-color: var(--border-hover);
+
+            box-shadow:
+                0 20px 60px rgba(0, 0, 0, 0.35),
+                0 0 35px rgba(139, 92, 246, 0.10);
+        }
+
+        .nav-card:hover::before {
+            opacity: 1;
+
+            transform: scale(1.4);
+        }
+
+        .nav-card:hover::after {
+            transform: translateX(120%);
+        }
+
+        /* ==============================
+           ICON
+        ============================== */
+
+        .icon {
+            width: 58px;
+            height: 58px;
+
+            flex-shrink: 0;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 19px;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(139, 92, 246, 0.2),
+                    rgba(139, 92, 246, 0.06)
+                );
+
+            border: 1px solid rgba(167, 139, 250, 0.18);
+
+            font-size: 25px;
+
+            transition:
+                transform 0.35s ease,
+                box-shadow 0.35s ease;
+        }
+
+        .nav-card:hover .icon {
+            transform:
+                scale(1.08)
+                rotate(-4deg);
+
+            box-shadow:
+                0 0 25px rgba(139, 92, 246, 0.25);
+        }
+
+        /* ==============================
+           CARD CONTENT
+        ============================== */
+
+        .card-content {
+            position: relative;
+
+            z-index: 2;
+        }
+
+        .card-content h2 {
+            margin-bottom: 5px;
+
+            font-size: 18px;
+
+            font-weight: 800;
+        }
+
+        .card-content p {
+            color: var(--muted);
+
+            font-size: 13px;
+
+            line-height: 1.5;
+        }
+
+        .arrow {
+            margin-left: auto;
+
+            color: #686d7b;
+
+            font-size: 20px;
+
+            transition:
+                transform 0.3s ease,
+                color 0.3s ease;
+        }
+
+        .nav-card:hover .arrow {
+            color: var(--accent-light);
+
+            transform: translateX(5px);
+        }
+
+        /* ==============================
+           FOOTER
+        ============================== */
+
+        footer {
+            padding: 0 20px 35px;
+
+            text-align: center;
+
+            color: #555a68;
+
+            font-size: 12px;
+
+            animation:
+                fadeUp 1s 0.8s ease both;
+        }
+
+        footer strong {
+            color: #777c8c;
+        }
+
+        /* ==============================
+           RESPONSIVE
+        ============================== */
+
+        @media (max-width: 700px) {
+            header {
+                padding: 18px 5%;
+            }
+
+            .status {
+                display: none;
+            }
+
+            .hero {
+                padding:
+                    70px 18px
+                    60px;
+            }
+
+            h1 {
+                font-size: clamp(48px, 15vw, 75px);
+
+                letter-spacing: -4px;
+            }
+
+            .subtitle {
+                font-size: 15px;
+
+                margin-bottom: 40px;
+            }
+
+            .navigation {
+                grid-template-columns: 1fr;
+
+                gap: 13px;
+            }
+
+            .nav-card {
+                min-height: 90px;
+
+                padding: 19px;
+
+                border-radius: 22px;
+            }
+
+            .icon {
+                width: 50px;
+                height: 50px;
+
+                border-radius: 16px;
+            }
+        }
+
+        /* ==============================
+           REDUCE MOTION
+        ============================== */
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Animated background -->
+    <div class="background">
+        <div class="grid"></div>
+
+        <div class="orb one"></div>
+        <div class="orb two"></div>
+        <div class="orb three"></div>
+    </div>
+
+    <!-- Header -->
+    <header>
+
+        <div class="logo">
+            The<span>Anomalie</span>
+        </div>
+
+        <div class="header-right">
+            <div class="online-dot"></div>
+            Anomaly Studios
+        </div>
+
+    </header>
+
+    <!-- Main -->
+    <main>
+
+        <section class="hero">
+
+            <div class="badge">
+                <div class="online-dot"></div>
+                <span>Welcome to</span>
+                TheAnomalie
+            </div>
+
+            <h1>
+                <span>THEANOMALIE</span>
+            </h1>
+
+            <p class="subtitle">
+                Discover texture packs, schematics, tutorials and
+                useful tips created and curated by TheAnomalie.
+            </p>
+
+            <!-- Navigation -->
+            <nav class="navigation">
+
+                <a
+                    class="nav-card"
+                    href="pages/tpacks.html"
+                >
+                    <div class="icon">
+                        🎨
+                    </div>
+
+                    <div class="card-content">
+                        <h2>TPacks</h2>
+
+                        <p>
+                            Discover optimized and stylish
+                            texture packs.
+                        </p>
+                    </div>
+
+                    <div class="arrow">
+                        →
+                    </div>
+                </a>
+
+                <a
+                    class="nav-card"
+                    href="pages/schematics.html"
+                >
+                    <div class="icon">
+                        🧩
+                    </div>
+
+                    <div class="card-content">
+                        <h2>Schematics</h2>
+
+                        <p>
+                            Explore downloadable
+                            .bloxdschematic builds.
+                        </p>
+                    </div>
+
+                    <div class="arrow">
+                        →
+                    </div>
+                </a>
+
+                <a
+                    class="nav-card"
+                    href="pages/text-tuto.html"
+                >
+                    <div class="icon">
+                        📚
+                    </div>
+
+                    <div class="card-content">
+                        <h2>Text Tuto</h2>
+
+                        <p>
+                            Learn through detailed
+                            written tutorials.
+                        </p>
+                    </div>
+
+                    <div class="arrow">
+                        →
+                    </div>
+                </a>
+
+                <a
+                    class="nav-card"
+                    href="pages/tips.html"
+                >
+                    <div class="icon">
+                        💡
+                    </div>
+
+                    <div class="card-content">
+                        <h2>Tips</h2>
+
+                        <p>
+                            Quick tricks and useful
+                            Bloxd.io knowledge.
+                        </p>
+                    </div>
+
+                    <div class="arrow">
+                        →
+                    </div>
+                </a>
+
+            </nav>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        BY <strong>ANOMALY STUDIOS</strong>
+    </footer>
+
+</body>
+</html>
+```
